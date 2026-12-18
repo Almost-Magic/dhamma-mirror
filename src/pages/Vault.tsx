@@ -190,7 +190,7 @@ export default function Vault() {
                   </div>
                   <div className="flex items-center justify-between border-t border-border pt-4">
                     <p className="text-sm text-muted-foreground">
-                      Written {entry.createdAt.toLocaleDateString()} at {entry.createdAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      Written {entry.createdAt.toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' })} at {entry.createdAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </p>
                     <div className="flex gap-2">
                       <Button 

@@ -210,10 +210,11 @@ export default function About() {
           </h2>
           <Card className="p-6">
             <p className="text-sm text-muted-foreground mb-2">
-              <strong>Code:</strong> MIT License
+              <strong>Application Code:</strong> MIT License
             </p>
             <p className="text-sm text-muted-foreground">
-              <strong>Dictionary Content:</strong> CC BY-NC (Non-commercial use)
+              <strong>Original App Text, Prompts &amp; Reflections:</strong> CC BY-NC 4.0 (Non-commercial use)</p>
+              <p><strong>Pāli Dictionary &amp; Sutta Summaries:</strong> CC BY-NC 4.0 / public domain sources (see ATTRIBUTION.md)
             </p>
           </Card>
         </section>

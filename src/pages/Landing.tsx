@@ -66,12 +66,12 @@ const features = [
 
 const practitionerFeatures = [
   {
-    title: '15,000+ Suttas',
-    description: 'Natural language search of the Pali Canon',
+    title: 'Curated Sutta Guide',
+    description: 'Key Pāli Canon discourses by theme, with SuttaCentral links',
     icon: BookOpen,
   },
   {
-    title: '200+ Pāli Terms',
+    title: '30 Essential Pāli Terms',
     description: 'Dictionary with pronunciation and practice relevance',
     icon: Languages,
   },
