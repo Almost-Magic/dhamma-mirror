@@ -73,3 +73,18 @@ Dhamma Mirror is not a crisis service. If you are having thoughts of self-harm o
 
 You deserve human support. Please reach out.
 `;
+
+const CRISIS_PATTERNS: RegExp[] = [
+  /\b(kill|harm|hurt|cut|cutting)\s+(myself|my\s+self)\b/i,
+  /\b(end|ending)\s+(my\s+life|it\s+all)\b/i,
+  /\b(suicid(e|al)|self[\s-]?harm)\b/i,
+  /\b(want|wanting|wish|going)\s+to\s+die\b/i,
+  /\b(don'?t|do\s+not|no\s+longer)\s+want\s+to\s+(live|be\s+here|exist)\b/i,
+  /\b(not\s+worth\s+living|no\s+reason\s+to\s+live|better\s+off\s+dead)\b/i,
+  /\b(overdos(e|ing)|take\s+my\s+own\s+life)\b/i,
+];
+
+export function detectCrisisLanguage(text: string): boolean {
+  if (!text || !text.trim()) return false;
+  return CRISIS_PATTERNS.some((pattern) => pattern.test(text));
+}

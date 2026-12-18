@@ -376,63 +376,242 @@ export const anxietyFlow: StaticFlow = {
   }
 };
 
+export const sadnessFlow: StaticFlow = {
+  id: 'sadness',
+  name: 'Sitting with Sadness & Grief',
+  description: 'Gentle reflection when carrying sadness, grief, or loss',
+  entryPoint: 'intro',
+  steps: {
+    intro: {
+      id: 'intro',
+      type: 'message',
+      content: "Sadness and grief are not problems to solve quickly. They are how the heart responds to what mattered.\n\nLet's stay gentle here.",
+      next: 'what-present'
+    },
+    'what-present': {
+      id: 'what-present',
+      type: 'input',
+      content: 'What feels heaviest right now? Write as much or as little as you want.',
+      next: 'body-check'
+    },
+    'body-check': {
+      id: 'body-check',
+      type: 'options',
+      content: 'Notice where that weight sits in your body right now:',
+      options: [
+        { id: 'chest', label: 'Heaviness or ache in the chest', next: 'two-arrows' },
+        { id: 'throat', label: 'Tightness in the throat or eyes', next: 'two-arrows' },
+        { id: 'whole', label: 'Tiredness through the whole body', next: 'two-arrows' },
+        { id: 'numb', label: 'Numb or hard to feel', next: 'two-arrows' }
+      ]
+    },
+    'two-arrows': {
+      id: 'two-arrows',
+      type: 'message',
+      content: "In the Sallatha Sutta (SN 36.6), the Buddha speaks of two arrows: the first is the pain of loss or hurt itself; the second is the extra suffering we add by fighting it or blaming ourselves for feeling it.",
+      next: 'second-arrow'
+    },
+    'second-arrow': {
+      id: 'second-arrow',
+      type: 'input',
+      content: 'Is there a second arrow right now — a story of self-blame, or pressure to "be over it" already?',
+      next: 'kindness'
+    },
+    kindness: {
+      id: 'kindness',
+      type: 'options',
+      content: 'What would be one small, kind thing you can offer yourself over the next hour?',
+      options: [
+        { id: 'rest', label: 'Step away and rest without fixing anything', next: 'end' },
+        { id: 'reach-out', label: 'Call or message someone I trust', next: 'end' },
+        { id: 'walk', label: 'Take a slow walk or drink some water', next: 'end' },
+        { id: 'sit', label: 'Sit quietly with a few slow breaths', next: 'end' }
+      ]
+    },
+    end: {
+      id: 'end',
+      type: 'reflection',
+      content: "You don't need to rush grief. Let it be here without adding harshness to it. May you meet yourself with steadiness and kindness today."
+    }
+  }
+};
+
+export const moralFlow: StaticFlow = {
+  id: 'moral',
+  name: 'Moral Dilemma Clarifier',
+  description: 'Seeing blind spots, intent, and harm clearly',
+  entryPoint: 'intro',
+  steps: {
+    intro: {
+      id: 'intro',
+      type: 'message',
+      content: "When something feels ethically tangled, the mind often looks for permission rather than clarity.\n\nLet's look honestly without judgement.",
+      next: 'situation'
+    },
+    situation: {
+      id: 'situation',
+      type: 'input',
+      content: 'What is the choice or dilemma in front of you?',
+      next: 'harm-check'
+    },
+    'harm-check': {
+      id: 'harm-check',
+      type: 'options',
+      content: 'In the Ambalaṭṭhikarāhulovāda Sutta (MN 61), the Buddha offers a simple mirror: does this action lead to harm for yourself, for others, or for both?',
+      options: [
+        { id: 'harms-others', label: 'It could harm someone else (even indirectly)', next: 'intent-check' },
+        { id: 'harms-self', label: 'It goes against my own integrity or peace of mind', next: 'intent-check' },
+        { id: 'tradeoff', label: 'Every option has a real cost to someone', next: 'intent-check' },
+        { id: 'unclear', label: "I'm genuinely unsure where the harm lies", next: 'intent-check' }
+      ]
+    },
+    'intent-check': {
+      id: 'intent-check',
+      type: 'input',
+      content: 'If someone you deeply respected — or everyone affected — saw your reasoning in full daylight, what part would be hardest to explain?',
+      next: 'next-step'
+    },
+    'next-step': {
+      id: 'next-step',
+      type: 'options',
+      content: 'Looking at what you just wrote, what feels most honest now?',
+      options: [
+        { id: 'pause', label: 'Pause and sleep on it before committing', next: 'end' },
+        { id: 'transparent', label: 'Have a direct, honest conversation with the person involved', next: 'end' },
+        { id: 'decline', label: 'Say no to the option that compromises my integrity', next: 'end' },
+        { id: 'counsel', label: 'Ask a wise, independent friend for a second perspective', next: 'end' }
+      ]
+    },
+    end: {
+      id: 'end',
+      type: 'reflection',
+      content: "A clear conscience is quieter than any short-term win. May your action be grounded in honesty, care, and non-harm."
+    }
+  }
+};
+
+export const reactionFlow: StaticFlow = {
+  id: 'reaction',
+  name: 'Understanding My Reaction',
+  description: 'Tracing stimulus, feeling tone, and the story underneath',
+  entryPoint: 'intro',
+  steps: {
+    intro: {
+      id: 'intro',
+      type: 'message',
+      content: "Noticing a strong reaction after the fact is already mindfulness at work.\n\nLet's trace what happened between the moment and the reaction.",
+      next: 'what-triggered'
+    },
+    'what-triggered': {
+      id: 'what-triggered',
+      type: 'input',
+      content: 'What happened — and how did you react (or almost react)?',
+      next: 'feeling-tone'
+    },
+    'feeling-tone': {
+      id: 'feeling-tone',
+      type: 'options',
+      content: 'In the moment just before the reaction, what was the raw feeling tone (vedanā)?',
+      options: [
+        { id: 'threatened', label: 'Unpleasant — threatened, dismissed, or cornered', next: 'story-check' },
+        { id: 'hurt', label: 'Unpleasant — stung, unheard, or undervalued', next: 'story-check' },
+        { id: 'grasping', label: 'Grasping — urgently wanting control or approval', next: 'story-check' },
+        { id: 'mixed', label: 'Fast and automatic — I barely noticed until after', next: 'story-check' }
+      ]
+    },
+    'story-check': {
+      id: 'story-check',
+      type: 'input',
+      content: "What story did your mind tell in that split second? (For example: 'They don't respect me', 'I'm going to fail', 'This is unfair'.)",
+      next: 'repair'
+    },
+    repair: {
+      id: 'repair',
+      type: 'options',
+      content: 'Now that the wave is settling, what is needed next?',
+      options: [
+        { id: 'vault', label: 'Put any draft reply into the 24-Hour Vault first', next: 'end' },
+        { id: 'apologise', label: 'Offer a clean, simple repair or apology', next: 'end' },
+        { id: 'boundary', label: 'State a calm boundary once I feel steady', next: 'end' },
+        { id: 'let-go', label: 'Learn from it and let it pass without self-attack', next: 'end' }
+      ]
+    },
+    end: {
+      id: 'end',
+      type: 'reflection',
+      content: "Between stimulus and response there is a small space. Every time you look back with curiosity instead of shame, that space grows a little wider."
+    }
+  }
+};
+
+export const practiceFlow: StaticFlow = {
+  id: 'practice',
+  name: 'Practice Support',
+  description: 'Working gently with hindrances in sitting or daily practice',
+  entryPoint: 'intro',
+  steps: {
+    intro: {
+      id: 'intro',
+      type: 'message',
+      content: "Difficulty in practice is not a sign that you are doing it wrong — it is the practice itself.\n\nLet's see what is showing up today.",
+      next: 'hindrance'
+    },
+    hindrance: {
+      id: 'hindrance',
+      type: 'options',
+      content: 'Which of the five hindrances (nīvaraṇa) feels closest right now?',
+      options: [
+        { id: 'desire', label: 'Pulling toward distraction or wanting things to be different', next: 'reflect-hindrance' },
+        { id: 'aversion', label: 'Irritation, resistance, or judging the sitting', next: 'reflect-hindrance' },
+        { id: 'dullness', label: 'Heaviness, sleepiness, or low energy', next: 'reflect-hindrance' },
+        { id: 'restlessness', label: 'Restless mind, planning, or worry', next: 'reflect-hindrance' },
+        { id: 'doubt', label: 'Doubt — "Is this even working?"', next: 'reflect-hindrance' }
+      ]
+    },
+    'reflect-hindrance': {
+      id: 'reflect-hindrance',
+      type: 'input',
+      content: 'If you stop fighting that state for thirty seconds and simply know "this is here right now", what shifts?',
+      next: 'end'
+    },
+    end: {
+      id: 'end',
+      type: 'reflection',
+      content: "Return gently to one natural breath, or log your sit in Practice. Consistency matters more than how calm any single sitting feels."
+    }
+  }
+};
+
 export const entryFlow: StaticFlow = {
   id: 'entry',
-  name: 'Entry Point',
-  description: 'Initial landing flow',
+  name: 'General Entry',
+  description: 'Choose the reflection path that fits what is happening right now',
   entryPoint: 'welcome',
   steps: {
     welcome: {
       id: 'welcome',
-      type: 'message',
-      content: "What brings you here?",
-      next: 'paths'
-    },
-    paths: {
-      id: 'paths',
       type: 'options',
-      content: '',
+      content: "What brings you here today?\n\nTake your time. Choose what feels closest — or simply write what's on your mind below.",
       options: [
-        { id: 'decision', label: "I'm about to make a decision", next: 'decision-flow' },
-        { id: 'emotional', label: "I'm in a difficult emotional state", next: 'emotional-flow' },
-        { id: 'moral', label: 'I have a moral dilemma', next: 'moral-flow' },
-        { id: 'reaction', label: 'I want to understand my reaction', next: 'reaction-flow' },
-        { id: 'practice', label: 'I need help with my practice', next: 'practice-flow' }
+        { id: 'decision', label: "I'm about to make a decision", next: 'decision' },
+        { id: 'emotional', label: "I'm in a difficult emotional state", next: 'emotional' },
+        { id: 'moral', label: 'I have a moral dilemma', next: 'moral' },
+        { id: 'reaction', label: 'I want to understand my reaction', next: 'reaction' },
+        { id: 'practice', label: 'Support for my meditation practice', next: 'practice' }
       ]
-    },
-    'decision-flow': {
-      id: 'decision-flow',
-      type: 'message',
-      content: '[Redirects to Decision Flow]'
-    },
-    'emotional-flow': {
-      id: 'emotional-flow',
-      type: 'message',
-      content: '[Redirects to Emotional State Selection]'
-    },
-    'moral-flow': {
-      id: 'moral-flow',
-      type: 'message',
-      content: '[Redirects to Moral Dilemma Flow]'
-    },
-    'reaction-flow': {
-      id: 'reaction-flow',
-      type: 'message',
-      content: '[Redirects to Reaction Analyzer Flow]'
-    },
-    'practice-flow': {
-      id: 'practice-flow',
-      type: 'message',
-      content: '[Redirects to Practice Support]'
     }
   }
 };
 
 export const allFlows: Record<string, StaticFlow> = {
-  entry: entryFlow,
   decision: decisionFlow,
   anger: angerFlow,
   anxiety: anxietyFlow,
+  sadness: sadnessFlow,
+  moral: moralFlow,
+  reaction: reactionFlow,
+  practice: practiceFlow,
+  entry: entryFlow,
 };
 
 export const getFlow = (flowId: string): StaticFlow | undefined => {

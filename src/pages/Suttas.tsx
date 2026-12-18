@@ -87,6 +87,46 @@ const sampleSuttas: Sutta[] = [
     themes: ['thoughts', 'distraction', 'meditation', 'mental training'],
     practiceRelevance: 'When the mind won\'t settle, these five methods help.'
   },
+  {
+    id: 'sn1.71',
+    title: 'Ghātvā Sutta',
+    paliTitle: 'Ghātvāsuttaṃ',
+    nikaya: 'SN',
+    reference: 'SN 1.71',
+    summary: 'Having Slain Anger. When asked what one thing can be slain without regret, the Buddha answers: anger — with its poisoned root and honeyed tip.',
+    themes: ['anger', 'resentment', 'frustration', 'restraint', 'peace'],
+    practiceRelevance: 'Remember the honeyed tip and poisoned root before sending an angry message.'
+  },
+  {
+    id: 'an7.64',
+    title: 'Kodhana Sutta',
+    paliTitle: 'Kodhanasuttaṃ',
+    nikaya: 'AN',
+    reference: 'AN 7.64',
+    summary: 'An Angry Person. Describes how anger harms the person who carries it first, clouding judgement and fracturing trust.',
+    themes: ['anger', 'ill-will', 'clarity', 'relationships'],
+    practiceRelevance: 'Notice how anger narrows what you can see before you act.'
+  },
+  {
+    id: 'sn36.6',
+    title: 'Sallatha Sutta',
+    paliTitle: 'Sallathasuttaṃ',
+    nikaya: 'SN',
+    reference: 'SN 36.6',
+    summary: 'The Arrow. Distinguishes between physical or emotional pain (the first arrow) and the added mental resistance, grief-amplification, or self-blame (the second arrow).',
+    themes: ['grief', 'sadness', 'loss', 'pain', 'suffering', 'feelings', 'equanimity'],
+    practiceRelevance: 'Meet the first arrow with care; put down the second arrow.'
+  },
+  {
+    id: 'an5.57',
+    title: 'Upajjhaṭṭhāna Sutta',
+    paliTitle: 'Upajjhaṭṭhānasuttaṃ',
+    nikaya: 'AN',
+    reference: 'AN 5.57',
+    summary: "Subjects for Contemplation. Five daily reflections on ageing, illness, separation from all that is dear, and ownership of one's actions.",
+    themes: ['grief', 'loss', 'impermanence', 'change', 'acceptance', 'anxiety'],
+    practiceRelevance: 'Helps soften shock and grief by remembering that change is universal, not a personal failure.'
+  },
 ];
 
 export default function Suttas() {
@@ -119,7 +159,7 @@ export default function Suttas() {
           <BookOpen className="h-12 w-12 text-primary mx-auto mb-4" />
           <h1 className="text-3xl font-serif text-foreground mb-2">Sutta Search</h1>
           <p className="text-muted-foreground">
-            Search the Buddha's discourses. Over 15,000 suttas from the Pali Canon.
+            Explore 12 curated discourses from the Pāli Canon by theme (including anger, grief, mindfulness, and inquiry) — with direct links to SuttaCentral for the full canon.
           </p>
         </div>
 

@@ -56,7 +56,7 @@ export default function Pali() {
           <Languages className="h-12 w-12 text-wisdom mx-auto mb-4" />
           <h1 className="text-3xl font-serif text-foreground mb-2">Pāli Dictionary</h1>
           <p className="text-muted-foreground">
-            200+ terms with pronunciation, etymology, and practice relevance.
+            30 essential terms with pronunciation, etymology, and practice relevance.
           </p>
         </div>
 

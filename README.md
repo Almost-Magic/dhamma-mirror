@@ -32,7 +32,7 @@ It is independent and is not affiliated with VRI, dhamma.org, SuttaCentral, or a
 - If you may harm yourself or someone else, contact a real person and emergency or crisis support now.
 - Ask a qualified teacher about meditation technique.
 - Ask a qualified professional for mental health, medical, legal, financial, or safety decisions.
-- Do not paste private third-party information, secrets, credentials, or legal documents into optional AI features.
+- Dhamma Mirror runs 100% locally in your browser with no AI calls, no analytics, and no server uploads. Even so, avoid storing sensitive third-party secrets or legal records in browser localStorage.
 
 ## Run locally
 
